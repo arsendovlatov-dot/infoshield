@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Misinformation & Older Adults | InfoShield</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --teal: #1B6CA8;
+      --teal-light: #2D9CDB;
+      --amber: #F2A541;
+      --cream: #F5F0E8;
+      --white: #FFFFFF;
+      --gray: #6B7280;
+      --light-bg: #EEF4FB;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      color: var(--amber);
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3553 60%, #0e2a40 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 8vw 80px;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(43,156,219,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,165,65,0.08) 0%, transparent 70%);
+      bottom: -50px; left: 10%;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(242,165,65,0.15);
+      border: 1px solid rgba(242,165,65,0.4);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal-light);
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(242,165,65,0.35); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .hero-video-wrap {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      border: 2px solid rgba(255,255,255,0.1);
+      aspect-ratio: 16/9;
+    }
+    .hero-video-wrap iframe {
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    /* ─── STATS STRIP ─── */
+    .stats-strip {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 3px solid var(--light-bg);
+    }
+    .stat-box {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid var(--light-bg);
+      text-align: center;
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label { color: var(--gray); font-size: 0.9rem; line-height: 1.5; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 90px 8vw; }
+    .section-tag {
+      display: inline-block;
+      background: var(--light-bg);
+      color: var(--teal);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ARTICLE SECTION ─── */
+    #article { background: var(--cream); }
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 4rem;
+      align-items: start;
+    }
+    .article-body h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin: 2rem 0 0.75rem;
+      color: var(--navy);
+    }
+    .article-body h3:first-child { margin-top: 0; }
+    .article-body p {
+      color: #374151;
+      line-height: 1.85;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .article-body blockquote {
+      border-left: 4px solid var(--teal-light);
+      padding: 1rem 1.5rem;
+      background: var(--light-bg);
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      color: var(--navy);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .article-sidebar {
+      position: sticky;
+      top: 80px;
+    }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(13,27,42,0.07);
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-card h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+    .tip-list { list-style: none; }
+    .tip-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.5;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--light-bg);
+    }
+    .tip-list li:last-child { border-bottom: none; }
+    .tip-icon {
+      width: 24px; height: 24px;
+      background: var(--light-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+    }
+    .author-card {
+      background: linear-gradient(135deg, var(--navy), #1a3553);
+      border-radius: 16px;
+      padding: 1.5rem;
+      color: white;
+    }
+    .author-card .label { font-size: 0.75rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .author-card .name { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .author-card .role { font-size: 0.85rem; opacity: 0.7; }
+
+    /* ─── WHY SECTION ─── */
+    #why { background: var(--white); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .why-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(13,27,42,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(13,27,42,0.1); }
+    .why-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .why-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .why-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ─── VIDEO SECTION ─── */
+    #video { background: var(--navy); }
+    #video .section-tag { background: rgba(43,156,219,0.15); color: var(--teal-light); }
+    #video .section-title { color: var(--white); }
+    #video .section-sub { color: rgba(255,255,255,0.6); }
+    .video-main-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .video-main-embed {
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .video-main-embed iframe { width: 100%; height: 100%; display: block; }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .example-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .example-embed {
+      aspect-ratio: 16/9;
+      width: 100%;
+    }
+    .example-embed iframe { width: 100%; height: 100%; display: block; }
+    .example-label {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ─── SOLUTIONS ─── */
+    #solutions { background: var(--light-bg); }
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .solution-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.75rem;
+      border-top: 4px solid transparent;
+      transition: transform 0.2s;
+    }
+    .solution-card:nth-child(1) { border-top-color: #2D9CDB; }
+    .solution-card:nth-child(2) { border-top-color: #F2A541; }
+    .solution-card:nth-child(3) { border-top-color: #10B981; }
+    .solution-card:nth-child(4) { border-top-color: #8B5CF6; }
+    .solution-card:hover { transform: translateY(-3px); }
+    .sol-num { font-size: 2rem; font-family: 'DM Serif Display', serif; color: var(--light-bg); margin-bottom: 0.5rem; font-weight: 900; }
+    .solution-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--navy); }
+    .solution-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .person-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(13,27,42,0.06);
+    }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: white;
+      flex-shrink: 0;
+    }
+    .person-info h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .person-role {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.75rem;
+    }
+    .person-info p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+    .media-badge {
+      display: inline-block;
+      background: var(--light-bg);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-top: 0.75rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 8vw;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+    footer strong { color: var(--amber); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-text > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-text > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-text > *:nth-child(4) { animation-delay: 0.55s; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-video-wrap { max-width: 100%; }
+      .article-layout { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .examples-grid { grid-template-columns: 1fr; }
+      .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .stat-box { border-right: none; border-bottom: 1px solid var(--light-bg); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">InfoShield</div>
+  <ul class="nav-links">
+    <li><a href="#article">Article</a></li>
+    <li><a href="#why">Why?</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Science Communication · UCA · Kyrgyzstan</div>
+    <h1>AI Misinformation<br>& <em>Older Adults</em>:<br>What You Need to Know</h1>
+    <p class="hero-desc">Artificial intelligence now generates hyper-realistic audio, video, and text. Older adults across Central Asia face unique vulnerabilities to these new threats — and understanding the science behind it is the first step to protection.</p>
+    <div class="hero-actions">
+      <a href="#article" class="btn-primary">Read the Article</a>
+      <a href="#video" class="btn-ghost">Watch Video</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/PTtX-XtRL28?rel=0&modestbranding=1"
+        title="Introduction: AI Misinformation and Older Adults"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-box">
+    <div class="stat-num">$3.4B</div>
+    <div class="stat-label">Lost annually by older adults to digital fraud (FBI, 2023)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">4×</div>
+    <div class="stat-label">More likely to share misinformation on social media (MIT, 2022)</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">68%</div>
+    <div class="stat-label">Of adults 60+ cannot reliably identify a deepfake (AARP, 2023)</div>
+  </div>
+</div>
+
+<!-- ARTICLE SECTION -->
+<section id="article">
+  <span class="section-tag">Short Article</span>
+  <h2 class="section-title">When AI Fakes the Voice of Someone You Love</h2>
+  <p class="section-sub">A science communication article by Arsen Dovlatov, exploring why older adults are the primary targets of AI-generated misinformation and what we can do about it.</p>
+
+  <div class="article-layout">
+    <div class="article-body">
+      <h3>The New Face of Deception</h3>
+      <p>Imagine receiving a phone call. It is your grandson's voice — panicked, desperate — telling you he has been in a car accident in Bishkek and needs money immediately. You recognize every familiar tone, every breath. You act fast. But the voice was never your grandson's. It was a machine.</p>
+      <p>This is the reality of AI-generated misinformation in 2024. Technologies like voice cloning, deepfake video, and large language models can now produce content indistinguishable from the real thing — at scale, at speed, and at almost zero cost. While these tools have legitimate uses, they have become instruments of manipulation, and older adults are disproportionately in the crosshairs.</p>
+
+      <h3>Why Older Adults Are Uniquely Vulnerable</h3>
+      <p>The vulnerability is not a matter of intelligence. Rather, it reflects a structural mismatch: older adults were socialized in a communication environment where sensory cues — a familiar voice, a recognizable face, an official logo — reliably indicated authenticity. The digital landscape has systematically broken this assumption.</p>
+      <blockquote>"When AI replicates the very cues we use to assess trust, perceived credibility diverges sharply from factual accuracy — and for older adults, that gap is widest."</blockquote>
+      <p>Communication science identifies three core heuristics people use to evaluate information: the <strong>source</strong> (who is saying it?), the <strong>message</strong> (how is it framed?), and <strong>experience</strong> (does it feel familiar?). AI now replicates all three with precision. A synthesized face, a cloned voice, or a fake news article mimicking a trusted outlet can fool anyone — but especially those who developed their media instincts before the digital age.</p>
+      <p>Additionally, researchers point to reduced working memory and executive function in older age, which can slow the cognitive "pause" required to detect inconsistencies. This is compounded by social isolation, which increases susceptibility to emotional manipulation — urgency, fear, or the appeal of a familiar loved one in distress.</p>
+
+      <h3>The Central Asian Context</h3>
+      <p>In Kyrgyzstan and across Central Asia, the challenge carries additional dimensions. Digital literacy programs remain limited outside urban centers. Many older adults in mountain communities access information primarily through WhatsApp family groups — closed networks where misinformation travels fast and corrections arrive slowly, if at all. The linguistic diversity of the region also means that AI-generated content in Russian or Kyrgyz faces less algorithmic scrutiny than English-language material.</p>
+      <p>Public health is a particular concern. False claims about vaccines, herbal remedies, and hospital practices spread rapidly in these networks, influencing health decisions in communities with already limited access to medical services.</p>
+
+      <h3>What the Science Tells Us</h3>
+      <p>The elaboration likelihood model (ELM), a foundational theory in communication science, distinguishes between two routes to persuasion: a central route involving careful cognitive processing, and a peripheral route relying on surface cues and emotional responses. AI misinformation exploits the peripheral route — by generating emotionally compelling, surface-credible content, it bypasses the deliberative thinking that would expose the deception.</p>
+      <p>Research from MIT's Media Lab has shown that false news travels six times faster on social platforms than true news, and that emotional content — particularly fear and surprise — is the primary driver. For older adults already primed to respond to urgency cues (a family emergency, a health warning), this dynamic is especially dangerous.</p>
+
+      <h3>Practical Steps Toward Protection</h3>
+      <p>Solutions must be multilevel. At the individual level, simple verification habits — pausing before sharing, calling a known number to confirm a voice message, cross-checking claims on established sources — can dramatically reduce exposure. At the community level, digital literacy workshops delivered through trusted venues (libraries, health clinics, mosque and church communities) have shown measurable impact in similar contexts globally.</p>
+      <p>At the policy level, advocating for synthetic media labeling — a legal requirement that AI-generated audio and video carry visible markers — is the most scalable intervention. Several countries, including the European Union member states under the AI Act, are moving in this direction. Central Asian governments have an opportunity to adopt similar frameworks before the problem deepens.</p>
+      <p>The goal is not to make older adults afraid of technology. It is to give them the tools to navigate it safely — just as seatbelts made cars safer without making people afraid to drive.</p>
+    </div>
+
+    <div class="article-sidebar">
+      <div class="sidebar-card">
+        <h4>Quick Verification Guide</h4>
+        <ul class="tip-list">
+          <li><span class="tip-icon">⏸️</span> Pause before sharing — emotional urgency is a red flag</li>
+          <li><span class="tip-icon">📞</span> Call the person directly on a known number to confirm</li>
+          <li><span class="tip-icon">🔍</span> Search the claim on a trusted news source before believing it</li>
+          <li><span class="tip-icon">🤝</span> Ask a younger family member or trusted friend to verify</li>
+          <li><span class="tip-icon">🏥</span> For health claims, consult a professional — not a video</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h4>Key Terms</h4>
+        <ul class="tip-list">
+          <li><span class="tip-icon">🤖</span><span><strong>Deepfake:</strong> AI-generated video mimicking a real person's face and voice</span></li>
+          <li><span class="tip-icon">🎙️</span><span><strong>Voice cloning:</strong> Replicating someone's voice from audio samples</span></li>
+          <li><span class="tip-icon">📰</span><span><strong>Synthetic media:</strong> Any content created or altered by AI</span></li>
+        </ul>
+      </div>
+      <div class="author-card">
+        <div class="label">Article by</div>
+        <div class="name">Arsen Dovlatov</div>
+        <div class="role">Science Communication, UCA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SECTION -->
+<section id="why">
+  <span class="section-tag">The Science</span>
+  <h2 class="section-title">Four Reasons Older Adults Are Targeted</h2>
+  <p class="section-sub">Understanding the mechanisms of vulnerability is the foundation for effective communication and intervention.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon" style="background:#EEF4FB; color:#1B6CA8;">📱</div>
+      <h3>Digital Literacy Gap</h3>
+      <p>Many older adults developed their media instincts before the internet era. Concepts like deepfakes, voice cloning, or algorithm-driven feeds are unfamiliar — making manipulation harder to detect through existing mental models.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon" style="background:#FFF8EC; color:#F2A541;">🤝</div>
+      <h3>Higher Interpersonal Trust</h3>
+      <p>Older generations tend to extend greater trust to sources that display authority markers — uniforms, logos, familiar voices — all of which AI can now convincingly simulate, bypassing natural skepticism.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon" style="background:#ECFDF5; color:#10B981;">💭</div>
+      <h3>Cognitive Processing Differences</h3>
+      <p>Age-related changes in working memory can reduce the "cognitive pause" needed to detect inconsistencies. The peripheral processing route — relying on surface cues — becomes more dominant under time pressure.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon" style="background:#F5F3FF; color:#8B5CF6;">💔</div>
+      <h3>Emotional Exploitation</h3>
+      <p>Scammers use fear, urgency, and familial identity — cloned voices of grandchildren, fake medical emergencies — to short-circuit verification behaviors and trigger immediate emotional action.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section id="video">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-tag">Short Video</span>
+    <h2 class="section-title" style="color:white;">AI Misinformation: Awareness Through Video</h2>
+    <p class="section-sub">Muin Mukhtorov presents a short video on how AI-generated misinformation affects older adults — followed by real-world examples of AI scams documented around the world.</p>
+
+    <!-- Muin's main video -->
+    <div style="margin-bottom:3rem;">
+      <div class="video-author-tag">By Muin Mukhtorov</div>
+      <h3 class="video-main-title">"Protecting Our Elders in the Age of AI"</h3>
+      <p style="color:rgba(255,255,255,0.7); font-size:0.95rem; line-height:1.75; margin-bottom:1.5rem; max-width:700px;">This short video explores how AI-generated misinformation reaches older adults, the psychological mechanisms that make deception effective, and concrete strategies families and communities can use to protect themselves.</p>
+      <div class="video-main-embed">
+        <iframe
+          src="https://www.youtube.com/embed/TU13wKcsx9s?rel=0&modestbranding=1&start=3"
+          title="Protecting Our Elders in the Age of AI — by Muin Mukhtorov"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Additional examples -->
+    <div>
+      <h3 style="color:rgba(255,255,255,0.9); font-family:'DM Serif Display',serif; font-size:1.4rem; margin-bottom:0.5rem;">Real-World AI Scam Examples</h3>
+      <p style="color:rgba(255,255,255,0.5); font-size:0.88rem; margin-bottom:1.5rem;">These documented cases show how AI-generated content is being weaponised against real people — including older adults.</p>
+      <div class="examples-grid">
+        <div class="example-card">
+          <div class="example-embed">
+            <iframe
+              src="https://www.youtube.com/embed/STYNYRvWkks?rel=0&modestbranding=1&start=21"
+              title="AI Scam Example 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="example-label">🎙️ Voice Cloning Scam</div>
+        </div>
+        <div class="example-card">
+          <div class="example-embed">
+            <iframe
+              src="https://www.youtube.com/embed/Hrdq4Gjcb9A?rel=0&modestbranding=1"
+              title="AI Scam Example 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="example-label">🤖 Deepfake Deception</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <span class="section-tag">What To Do</span>
+  <h2 class="section-title">Practical Solutions for Communities</h2>
+  <p class="section-sub">Evidence-based recommendations for communicators, educators, and community leaders working with older populations in Central Asia.</p>
+
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <div class="sol-num">01</div>
+      <h4>Strengthen Digital Literacy</h4>
+      <p>Offer hands-on workshops through trusted local venues — libraries, community centres, health clinics — teaching how to recognize manipulated media and safe sharing habits.</p>
+    </div>
+    <div class="solution-card">
+      <div class="sol-num">02</div>
+      <h4>Run Targeted Awareness Campaigns</h4>
+      <p>Use relatable, local examples — voice scams, fake health claims — and repeat messages across trusted local channels including WhatsApp, local radio, and printed leaflets.</p>
+    </div>
+    <div class="solution-card">
+      <div class="sol-num">03</div>
+      <h4>Teach Verification Habits</h4>
+      <p>Promote a simple four-step habit: Pause. Check the source. Call on a known number. Ask a trusted person. Practice makes these behaviors automatic under pressure.</p>
+    </div>
+    <div class="solution-card">
+      <div class="sol-num">04</div>
+      <h4>Advocate for Platform Safeguards</h4>
+      <p>Encourage local and national policymakers to require labeling of synthetic media, slow viral spread of flagged content, and improve detection tools for AI-generated material.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-tag">About Us</span>
+  <h2 class="section-title">The Team Behind InfoShield</h2>
+  <p class="section-sub">This science communication package was produced by students at the University of Central Asia as part of a major project in Science Communication.</p>
+
+  <div class="about-grid">
+    <div class="person-card">
+      <div class="avatar">AD</div>
+      <div class="person-info">
+        <h3>Arsen Dovlatov</h3>
+        <div class="person-role">Article Author</div>
+        <p>Researched and wrote the short article exploring the science behind AI misinformation vulnerability in older adults, with a focus on Central Asian context and communication theory.</p>
+        <span class="media-badge">✍️ Short Article</span>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="avatar">MM</div>
+      <div class="person-info">
+        <h3>Muin Mukhtorov</h3>
+        <div class="person-role">Short Video Creator</div>
+        <p>Produced the short video examining how AI-generated misinformation affects older adults in Kyrgyzstan, highlighting real-world scam examples and practical protective strategies.</p>
+        <span class="media-badge">🎬 Short Video</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>InfoShield</strong> — A Science Communication Project</p>
+  <p style="margin-top:0.5rem;">University of Central Asia · Science Communication Course · 2024</p>
+  <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.5;">Topic: Why Older Adults Are More Susceptible to AI-Generated Misinformation</p>
+</footer>
+
+</body>
+</html>
